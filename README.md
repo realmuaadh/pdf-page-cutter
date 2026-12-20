@@ -1,6 +1,6 @@
 # PDF Page Cutter · قاطع صفحات PDF
 
-A small desktop app for Windows and macOS that extracts a range of pages from a PDF — and, when you need it, cuts **partway into** the first and last page, permanently deleting the content you didn't select.
+A small desktop app for Windows and macOS (plus a [web version](#web-version-iphone-ipad-and-any-browser) for iPhone and iPad) that extracts a range of pages from a PDF — and, when you need it, cuts **partway into** the first and last page, permanently deleting the content you didn't select.
 
 Bilingual interface: **English** and **العربية**, with a proper right-to-left layout.
 
@@ -102,6 +102,33 @@ This was verified by extracting text from the output with three independent engi
 
 ---
 
+## Web version (iPhone, iPad and any browser)
+
+The `web/` folder holds a browser version of the same tool, for devices that can't run the desktop app. It has the same features: page range, partial cuts on the first and last page with draggable lines, true deletion of the cut-away content, rotated-page handling, and the English / العربية interface with right-to-left layout.
+
+**Your PDF is never uploaded.** The file is read on your device, processed in your browser by [MuPDF.js](https://github.com/ArtifexSoftware/mupdf.js) (the WebAssembly build of MuPDF, the same engine the desktop app uses through PyMuPDF), and handed back through a **Download PDF** button. On iPhone and iPad there is also a **Share / Save to Files** button. The only network request is the one-time download of the MuPDF engine from jsDelivr; after the first visit the app also works offline, and you can add it to your Home Screen.
+
+### Run it locally
+
+It's a static site with no build step. Serve the folder over HTTP (opening `index.html` straight from disk won't work, because browsers block module workers on `file://`):
+
+```bash
+cd web
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+### Host it yourself
+
+Upload the contents of `web/` to any static host (Vercel, Netlify, GitHub Pages, Cloudflare Pages…). `web/vercel.json` sets a Content-Security-Policy that only lets the page talk to its own origin and jsDelivr, so it has no way to send a file anywhere else.
+
+### How it differs from the desktop app
+
+- There is no output-folder picker: after **Save Pages**, a **Download PDF** button appears instead.
+- Redaction rectangles are given in visual (rotation-aware) page space, which is what MuPDF.js expects, so no derotation step is needed.
+
+---
+
 ## Build from source
 
 ### Windows
@@ -138,6 +165,7 @@ PDF Page Cutter.spec      PyInstaller build definition (both platforms)
 installer.iss             Inno Setup installer script (Windows)
 make_icon.py              Windows .ico icon generator
 make_icon_mac.py          macOS .icns icon generator
+web/                      Browser version (static site: index.html, app.js, worker.js, pdfcore.js)
 docs/                     Screenshots and a sample PDF
 dist/                     Built executable / app bundle
 installer_output/         Built installer (.exe / .dmg)
@@ -149,7 +177,7 @@ installer_output/         Built installer (.exe / .dmg)
 
 Released under the **GNU AGPL-3.0** — see [LICENSE](LICENSE).
 
-The app depends on [PyMuPDF](https://github.com/pymupdf/PyMuPDF) for the partial-cut feature, which is itself AGPL-3.0. Distributing a build that bundles it means the combined work is AGPL, and anyone who receives a binary must be able to get the source. Licensing the project as AGPL keeps that consistent. Artifex offers a commercial PyMuPDF licence for anyone who needs different terms.
+The app depends on [PyMuPDF](https://github.com/pymupdf/PyMuPDF) for the partial-cut feature, which is itself AGPL-3.0. The web version uses MuPDF.js, which is also AGPL-3.0. Distributing a build that bundles either means the combined work is AGPL, and anyone who receives a binary must be able to get the source. Licensing the project as AGPL keeps that consistent. Artifex offers a commercial PyMuPDF licence for anyone who needs different terms.
 
 ---
 

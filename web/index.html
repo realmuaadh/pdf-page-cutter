@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data:; style-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PDF Page Cutter</title>
+  <meta name="description" content="Extract a page range from a PDF and cut partway into the first and last page. Runs entirely in your browser; your PDF is never uploaded.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PDF Cutter">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 data-t="header">PDF Page Cutter</h1>
+    <button id="langBtn" class="lang-btn" type="button" aria-label="Language">العربية</button>
+  </header>
+
+  <main class="card">
+    <p class="privacy" data-t="privacy"></p>
+
+    <!-- Input PDF -->
+    <section>
+      <h2 data-t="sec_input"></h2>
+      <div class="row">
+        <label class="btn btn-blue file-btn">
+          <span data-t="browse"></span>
+          <input id="fileInput" type="file" accept="application/pdf,.pdf">
+        </label>
+        <span id="fileName" class="file-name" data-t="no_file"></span>
+      </div>
+      <p id="pagesLabel" class="muted"></p>
+    </section>
+
+    <!-- Page range -->
+    <section>
+      <h2 data-t="sec_range"></h2>
+      <div class="row range-row">
+        <label class="inline">
+          <span data-t="from_lbl"></span>
+          <input id="startPage" type="number" inputmode="numeric" min="1" step="1" value="1">
+        </label>
+        <label class="inline">
+          <span data-t="to_lbl"></span>
+          <input id="endPage" type="number" inputmode="numeric" min="1" step="1" value="1">
+        </label>
+      </div>
+    </section>
+
+    <!-- Partial page cut -->
+    <section>
+      <h2 data-t="sec_cut"></h2>
+      <div class="previews" id="previews">
+        <div class="preview" data-mode="start">
+          <div class="preview-title" data-t="cut_first"></div>
+          <div class="page-box">
+            <div class="page-wrap">
+              <img alt="" draggable="false">
+              <div class="placeholder" data-t="cut_pick_pdf"></div>
+              <div class="hatch"></div>
+              <div class="cut-line"><span class="handle"></span></div>
+            </div>
+          </div>
+          <div class="pct-row">
+            <input class="pct" type="number" inputmode="decimal" min="0" max="100" step="1" value="0"><span>%</span>
+          </div>
+        </div>
+        <div class="preview" data-mode="end">
+          <div class="preview-title" data-t="cut_last"></div>
+          <div class="page-box">
+            <div class="page-wrap">
+              <img alt="" draggable="false">
+              <div class="placeholder" data-t="cut_pick_pdf"></div>
+              <div class="hatch"></div>
+              <div class="cut-line"><span class="handle"></span></div>
+            </div>
+          </div>
+          <div class="pct-row">
+            <input class="pct" type="number" inputmode="decimal" min="0" max="100" step="1" value="100"><span>%</span>
+          </div>
+        </div>
+      </div>
+      <div class="row hint-row">
+        <span class="muted small" data-t="cut_hint"></span>
+        <button id="resetBtn" class="btn btn-grey small" type="button" data-t="cut_reset"></button>
+      </div>
+    </section>
+
+    <!-- Output name -->
+    <section>
+      <h2 data-t="sec_name"></h2>
+      <div class="row name-row">
+        <input id="outName" type="text" value="output" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span class="muted">.pdf</span>
+      </div>
+    </section>
+
+    <hr>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn btn-green big" type="button" data-t="save_btn"></button>
+      <div id="result" class="result" hidden>
+        <a id="downloadLink" class="btn btn-blue big" href="#" download data-t="download_btn"></a>
+        <button id="shareBtn" class="btn btn-grey big" type="button" hidden data-t="share_btn"></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span data-t="created_by"></span> Muaadh Alhamdi ·
+    <a href="https://github.com/realmuaadh/pdf-page-cutter" target="_blank" rel="noopener" data-t="source"></a>
+  </footer>
+
+  <!-- First-run language chooser -->
+  <dialog id="langDialog" class="lang-dialog">
+    <div class="lang-dialog-head">PDF Page Cutter</div>
+    <p>Choose Language / اختر اللغة</p>
+    <div class="lang-choices">
+      <button type="button" class="btn btn-blue" data-lang="en">English</button>
+      <button type="button" class="btn btn-blue" data-lang="ar">العربية</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "PDF Page Cutter",
+  "short_name": "PDF Cutter",
+  "description": "Extract a page range from a PDF and cut partway into the first and last page, entirely on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f0f0",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
