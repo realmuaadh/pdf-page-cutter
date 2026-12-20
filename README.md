@@ -108,6 +108,10 @@ The `web/` folder holds a browser version of the same tool, for devices that can
 
 **Your PDF is never uploaded.** The file is read on your device, processed in your browser by [MuPDF.js](https://github.com/ArtifexSoftware/mupdf.js) (the WebAssembly build of MuPDF, the same engine the desktop app uses through PyMuPDF), and handed back through a **Download PDF** button. On iPhone and iPad there is also a **Share / Save to Files** button. The only network request is the one-time download of the MuPDF engine from jsDelivr; after the first visit the app also works offline, and you can add it to your Home Screen.
 
+| English | العربية |
+|---|---|
+| ![Web version in English on a phone-sized screen](docs/web-screenshot-english.png) | ![Web version in Arabic on a phone-sized screen](docs/web-screenshot-arabic.png) |
+
 ### Run it locally
 
 It's a static site with no build step. Serve the folder over HTTP (opening `index.html` straight from disk won't work, because browsers block module workers on `file://`):
@@ -166,7 +170,7 @@ installer.iss             Inno Setup installer script (Windows)
 make_icon.py              Windows .ico icon generator
 make_icon_mac.py          macOS .icns icon generator
 web/                      Browser version (static site: index.html, app.js, worker.js, pdfcore.js)
-docs/                     Screenshots and a sample PDF
+docs/                     Screenshots (desktop and web) and a sample PDF
 dist/                     Built executable / app bundle
 installer_output/         Built installer (.exe / .dmg)
 ```
